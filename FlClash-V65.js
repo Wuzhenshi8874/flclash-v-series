@@ -4934,7 +4934,7 @@ function injectGlobalSelector(config) {
  }))
  if (candidates.length === 0) return
  // 与节点选择共享候选来源，保留相同排序，但不共享可变数组或选中状态。
- var group = { name: 'GLOBAL', type: 'select', proxies: candidates }
+ var group = { name: 'GLOBAL', type: 'select', icon: qIcon('Global'), proxies: candidates }
  var index = groups.findIndex(function(g) { return g && g.name === 'GLOBAL' })
  if (index !== -1) groups.splice(index, 1)
  groups.unshift(group)
