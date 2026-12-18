@@ -3120,6 +3120,9 @@ log(`[${VERSION}] App process rules injected: ${rules.length} candidates, total=
 // 说明：此模块按“巨无霸6号-v1-VidHub全域补强版”保持一致，只把该版本确认的 VidHub 策略组、域名与关键 IP 移植到 V 系列。
 // 不动 DNS、TUN、sniffer、Google Play、小米系统修复、TikTok/CiciAI 与 rule-providers 主体。
 // ================================================================
+// 仅填写自己的媒体库主机名（不带协议、端口或路径），留空不影响其他域名。
+const VIDHUB_CUSTOM_MEDIA_HOSTS = []
+
 function injectVidHubUnifiedPatch(config) {
 if (!Array.isArray(config['proxy-groups'])) config['proxy-groups'] = []
 if (!Array.isArray(config.rules)) config.rules = []
@@ -3132,6 +3135,7 @@ var group = { name: BIZ.VIDHUB, type: 'select', icon: iconForGroupName(BIZ.VIDHU
 _upsertProxyGroup(config, group)
 var patchRules = [
 `PROCESS-NAME,com.oumi.utility.media.hub,${BIZ.VIDHUB}`,
+`PROCESS-NAME-REGEX,(?i)^vidhub(\\.exe)?$,${BIZ.VIDHUB}`,
 
 // VidHub 播放/源站核心域名：必须高优先级归位，防止被欧洲流媒体 / 漏网之鱼 / 国内网站规则抢走
 `DOMAIN,stream.onyra.uk,${BIZ.VIDHUB}`,
@@ -3153,10 +3157,20 @@ var patchRules = [
 // 121.43.145.95 是日志中 VidHub 直连 IP 访问，加入兜底；若未来确认影响其他 App，可删除这一条
 `IP-CIDR,121.43.145.95/32,${BIZ.VIDHUB},no-resolve`,
 ]
+// 桌面端识别不到进程时，按用户指定的精确主机名分流。
+for (const entry of VIDHUB_CUSTOM_MEDIA_HOSTS) {
+if (typeof entry !== 'string') continue
+const host = entry.trim().toLowerCase().replace(/\.$/, '')
+if (host.length > 253 || !/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(host)) continue
+patchRules.push(`DOMAIN,${host},${BIZ.VIDHUB}`)
+}
 var exists = new Set(config.rules)
 for (var i = patchRules.length - 1; i >= 0; i--) {
 var r = patchRules[i]
-if (!exists.has(r)) config.rules.unshift(r)
+if (!exists.has(r)) {
+config.rules.unshift(r)
+exists.add(r)
+}
 }
 log(`[${VERSION}] VidHub patch injected: ${BIZ.VIDHUB}`)
 }
