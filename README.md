@@ -4,9 +4,9 @@
 
 ## ⬇️ 最新版：V70 一键导入 / 下载
 
-### [👉 点此直接下载 FlClash-V70.js](https://github.com/Wuzhenshi8874/flclash-v-series/releases/download/v70/FlClash-V70.js)
+### [👉 点此直接下载 FlClash-V70.js](https://raw.githubusercontent.com/Wuzhenshi8874/flclash-v-series/main/FlClash-V70.js) · [国内镜像 jsDelivr](https://cdn.jsdelivr.net/gh/Wuzhenshi8874/flclash-v-series@main/FlClash-V70.js) · [查看源码](https://github.com/Wuzhenshi8874/flclash-v-series/blob/main/FlClash-V70.js)
 
-（GitHub Release 附件，点击即下载文件）
+（主链为 GitHub Raw 直链，点击即可打开/下载；国内访问不稳定时用旁边的 jsDelivr 镜像；查看源码可打开仓库文件页）
 
 **URL 导入用直链**（点代码块右上角复制，直接粘贴到 FlClash URL 导入）：
 
