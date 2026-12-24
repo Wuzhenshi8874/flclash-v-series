@@ -2,10 +2,9 @@
 
 > 面向 FlClash、FlyClash、Bettbox 与标准 Mihomo 内核的覆写脚本仓库。  
 > 本仓库包含轻量 V 系列脚本说明，也包含巨无霸系列使用说明。
-> **普通用户最新版：`FlClash-V66.js`，只下载这一个文件，不要下载 V61–V65 旧版。**
+> **普通用户最新版：`FlClash-V65.js`，只下载这一个文件，不要下载 V61–V64 旧版。**
 
 
-> **V66 更新（2026-12-24）：** GLOBAL 单入口——全局组永远只有一个候选「🎯 节点选择」，不再出现多入口；新增「🧠 智能调度」精选入口（极速自动 + 家宽/住宅 + 自建中转节点）。保留 V65 全部规则、DNS、TUN 与业务分流。
 
 ![FlClash](https://img.shields.io/badge/FlClash-%E2%89%A5%200.8.85-5B8FF9?style=flat-square)
 ![Mihomo](https://img.shields.io/badge/Core-Mihomo-00B894?style=flat-square)
@@ -29,29 +28,29 @@
 - **需要会看日志**：遇到 App 打不开时，必须能看 FlClash 日志，判断是 DNS、节点、规则、广告拦截、Fake-IP、TUN 还是 App 自身问题。
 - **不建议盲目使用**：如果你不是高手，或者不愿意排查日志，建议不要直接用巨无霸系列。
 
-### ✅ 普通用户推荐：轻量 V 系列 FlClash-V66.js（最新版）
+### ✅ 普通用户推荐：轻量 V 系列 FlClash-V65.js（最新版）
 
-**最新版就是 `FlClash-V66.js`，普通用户只下载 / 只导入这一个文件。**
+**最新版就是 `FlClash-V65.js`，普通用户只下载 / 只导入这一个文件。**
 
-- `FlClash-V61.js`、`FlClash-V62.js`、`FlClash-V63.js`、`FlClash-V64.js`、`FlClash-V65.js` 都是**旧版**，仅供回退或对照，**不是最新版，新用户不要下载旧版。**
-- 判断最新版的方法：看文件名里的版本号，数字越大越新；本仓库当前最大版本号是 **V66**。
-- 普通用户也不用选巨无霸脚本，直接用轻量 V 系列最新版 `FlClash-V66.js` 即可。
+- `FlClash-V61.js`、`FlClash-V62.js`、`FlClash-V63.js`、`FlClash-V64.js` 都是**旧版**，仅供回退或对照，**不是最新版，新用户不要下载旧版。**
+- 判断最新版的方法：看文件名里的版本号，数字越大越新；本仓库当前最大版本号是 **V65**。
+- 普通用户也不用选巨无霸脚本，直接用轻量 V 系列最新版 `FlClash-V65.js` 即可。
 
 **普通用户导入 FlClash（照着做）：**
 
 1. 确认 FlClash 版本 **≥ 0.8.85**，并先在 FlClash 里导入好自己的订阅配置。
 2. 打开 FlClash → **配置** → **覆写** → **脚本** → 点 **+**。
-3. 选择 **URL 导入**，粘贴最新版直链：`https://raw.githubusercontent.com/Wuzhenshi8874/flclash-v-series/main/FlClash-V66.js`
+3. 选择 **URL 导入**，粘贴最新版直链：`https://raw.githubusercontent.com/Wuzhenshi8874/flclash-v-series/main/FlClash-V65.js`
 4. 名称可填 `FlClash-V65`，保存脚本。
 5. 回到 **配置**，打开当前订阅的 **覆写脚本**，选择 / 启用刚保存的 `FlClash-V65`。
 6. **刷新订阅配置**，启动代理，打开策略组检查是否出现 V65 的节点分类与业务策略组；能正常选择节点，即导入成功。
-7. 如果不用 URL 导入，也可以先在本仓库点击 `FlClash-V66.js` 下载文件，再按上面第 2 步进入脚本页，选择本地导入该文件；不要导入 V61–V65。
+7. 如果不用 URL 导入，也可以先在本仓库点击 `FlClash-V65.js` 下载文件，再按上面第 2 步进入脚本页，选择本地导入该文件；不要导入 V61–V64。
 8. 以后升级时，只导入新版文件替换旧脚本，再刷新配置即可；不要同时启用多个 V 系列版本，避免互相覆盖。
 
 大多数用户请直接使用轻量 V 系列：
 
 ```text
-FlClash-V66.js
+FlClash-V65.js
 ```
 
 V 系列更适合日常使用：
@@ -86,7 +85,7 @@ V 系列更适合日常使用：
 
 ```text
 .
-├── FlClash-V66.js                     # 推荐入口：轻量 V 系列，普通用户优先使用
+├── FlClash-V65.js                     # 推荐入口：轻量 V 系列，普通用户优先使用
 ├── README.md                          # 仓库主页说明
 ├── CHANGELOG.md                       # V 系列变更摘要
 ├── SHA256SUMS.txt                     # 文件完整性校验
@@ -106,19 +105,19 @@ V 系列更适合日常使用：
 新用户、普通用户、老设备用户，优先使用：
 
 ```text
-FlClash-V66.js
+FlClash-V65.js
 ```
 
 GitHub Raw：
 
 ```text
-https://raw.githubusercontent.com/Wuzhenshi8874/flclash-v-series/main/FlClash-V66.js
+https://raw.githubusercontent.com/Wuzhenshi8874/flclash-v-series/main/FlClash-V65.js
 ```
 
 jsDelivr：
 
 ```text
-https://cdn.jsdelivr.net/gh/Wuzhenshi8874/flclash-v-series@main/FlClash-V66.js
+https://cdn.jsdelivr.net/gh/Wuzhenshi8874/flclash-v-series@main/FlClash-V65.js
 ```
 
 V 系列定位：
@@ -194,13 +193,13 @@ V65 动态分流
 #### V 系列 URL 导入
 
 ```text
-https://raw.githubusercontent.com/Wuzhenshi8874/flclash-v-series/main/FlClash-V66.js
+https://raw.githubusercontent.com/Wuzhenshi8874/flclash-v-series/main/FlClash-V65.js
 ```
 
 国内访问 GitHub Raw 不稳定时，可使用：
 
 ```text
-https://cdn.jsdelivr.net/gh/Wuzhenshi8874/flclash-v-series@main/FlClash-V66.js
+https://cdn.jsdelivr.net/gh/Wuzhenshi8874/flclash-v-series@main/FlClash-V65.js
 ```
 
 #### 手动粘贴
@@ -299,7 +298,7 @@ SyntaxError: unexpected token '<'
 如果使用巨无霸系列出现卡顿、卡死、闪退、刷新非常慢，直接换回：
 
 ```text
-FlClash-V66.js
+FlClash-V65.js
 ```
 
 不要在老设备上硬扛巨无霸脚本。
@@ -325,7 +324,7 @@ proxy not found
 可尝试：
 
 ```text
-https://cdn.jsdelivr.net/gh/Wuzhenshi8874/flclash-v-series@main/FlClash-V66.js
+https://cdn.jsdelivr.net/gh/Wuzhenshi8874/flclash-v-series@main/FlClash-V65.js
 ```
 
 或者先开代理，再打开 Raw。
