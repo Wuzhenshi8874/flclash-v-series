@@ -2,11 +2,23 @@
 
 面向 FlClash、FlyClash、Bettbox 与标准 Mihomo 内核的轻量覆写脚本，适配普通机场订阅，导入即用。
 
-## ⬇️ 最新版：V69 一键下载
+## ⬇️ 最新版：V70 一键导入 / 下载
 
-### [👉 点此直接下载 FlClash-V69.js](https://raw.githubusercontent.com/Wuzhenshi8874/flclash-v-series/main/FlClash-V69.js)
+### [👉 点此直接下载 FlClash-V70.js](https://github.com/Wuzhenshi8874/flclash-v-series/releases/download/v70/FlClash-V70.js)
 
-备用直链（jsDelivr）：[FlClash-V69.js](https://cdn.jsdelivr.net/gh/Wuzhenshi8874/flclash-v-series@main/FlClash-V69.js)
+（GitHub Release 附件，点击即下载文件）
+
+**URL 导入用直链**（点代码块右上角复制，直接粘贴到 FlClash URL 导入）：
+
+```
+https://raw.githubusercontent.com/Wuzhenshi8874/flclash-v-series/main/FlClash-V70.js
+```
+
+备用直链（jsDelivr）：
+
+```
+https://cdn.jsdelivr.net/gh/Wuzhenshi8874/flclash-v-series@main/FlClash-V70.js
+```
 
 ## ⚡ 三步上手
 
@@ -16,15 +28,16 @@
 
 要求 FlClash ≥ 0.8.85。升级时用新版替换旧脚本，不要同时启用多个版本。
 
-## 🧠 智能调度（V69 新功能）
+## 🧠 智能调度（V70 机制说明）
 
-- **是什么**：一个独立的自动测速组（`url-test`），位于 `⚡ 极速自动` 正下方。代理页顶部顺序为：
+- **是什么**：一个 `type: select` 手动 / 可调度组，排在 `⚡ 极速自动` 正下方，带专属粉色大脑图标。代理页顶部顺序为：
   `GLOBAL` → `🎯 节点选择` → `🚀 自动优选` → `⚡ 极速自动` → `🧠 智能调度` → `🛟 自动兜底` → `🛜 全部节点`
-- **怎么选节点**：候选节点从当前订阅自动生成——先放识别出的家宽 / 住宅节点，再补上其余全部海外节点（不含中国大陆节点）；如果都没有，就用订阅里的全部节点。普通订阅不用手动改任何东西。
-- **测速参数**：所有自动测速组（url-test / fallback / load-balance）统一使用 `https://cp.cloudflare.com/generate_204` 和 `timeout: 3000`。
-- **界面**：`🧠 智能调度` 使用专属粉色大脑图标；`GLOBAL` 固定只指向 `🎯 节点选择`。
+- **默认行为**：第一项固定为 `⚡ 极速自动`。普通用户不用做任何设置，默认就走极速自动。
+- **外部调度**：兼容外部智能调度程序，可通过 Mihomo 控制接口自动测速、打分并切换该组选中的节点。标准 Mihomo 内核不支持 `type: smart`，所以这里用 `select`，外部调度器的切换才能稳定保留。
+- **候选节点**：从当前订阅动态筛选——先放识别出的家宽 / 住宅节点，再补上其余海外节点（不含中国大陆节点）。普通机场订阅不用手动改任何东西。
+- **其他约定**：其余所有自动测速组（url-test / fallback / load-balance）统一使用 `https://cp.cloudflare.com/generate_204` 和 `timeout: 3000`；`GLOBAL` 固定只指向 `🎯 节点选择`。
 
-## ✨ V69 主要特点
+## ✨ 主要特点
 
 - 自动识别节点地区，按地区生成自动 / 手动分组，没有节点的地区不建组。
 - 自动清理订阅自带的流量、到期等提示节点和旧分组。
@@ -33,17 +46,18 @@
 
 ## 📝 更新记录
 
+- **V70**（2026-12-25）：`🧠 智能调度` 恢复为 `select` 手动 / 可调度组，首项默认 `⚡ 极速自动`，兼容外部调度程序。
 - **V69**（2026-12-25）：把 `🧠 智能调度` 移到 `⚡ 极速自动` 正下方。
 - **V68**（2026-12-25）：为 `🧠 智能调度` 恢复公开 CDN 的粉色大脑图标。
 - **V67**（2026-12-25）：`🧠 智能调度` 改为自动测速组，候选节点从订阅动态生成；移除 `♻️ 自动选择`；统一测速地址和超时；`GLOBAL` 固定为 `🎯 节点选择` 单入口。
-- 更早版本见 [`CHANGELOG.md`](CHANGELOG.md) 和各脚本文件头部注释。
+- 更早版本见各脚本文件头部注释。
 
 ## 📁 文件说明
 
 | 文件 | 说明 |
 |---|---|
-| `FlClash-V69.js` | **最新版**，普通用户只用这个 |
-| `FlClash-V61.js` ～ `FlClash-V65.js`、`versions/` | 旧版，仅供回退或对照 |
+| `FlClash-V70.js` | **最新版**，普通用户只用这个 |
+| `FlClash-V69.js`、`FlClash-V61.js` ～ `FlClash-V65.js`、`versions/` | 旧版，仅供回退或对照 |
 | `巨无霸17号.js` | 重型脚本，规则极多，老设备可能卡顿，不建议新手使用 |
 | `SHA256SUMS.txt` | 文件校验值 |
 
@@ -52,6 +66,7 @@
 - **脚本保存了但没生效**：多半是没关联到订阅，重新做第 2 步再刷新。
 - **出现 `SyntaxError: unexpected token '<'`**：复制到的是 GitHub 网页而不是脚本源码，请用上面的直链导入。
 - **直链打不开**：换用 jsDelivr 备用直链，或先开启代理再访问。
+- **`🧠 智能调度` 会自己换节点吗**：没有外部调度程序时不会，它固定停在第一项 `⚡ 极速自动`；需要自动切换时，可手动选其他候选节点，或接入外部调度程序。
 
 ## 🧯 回滚
 
