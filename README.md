@@ -2,22 +2,22 @@
 
 面向 FlClash、FlyClash、Bettbox 与标准 Mihomo 内核的轻量覆写脚本，适配普通机场订阅，导入即用。
 
-## ⬇️ 最新版：V70 一键导入 / 下载
+## ⬇️ 最新版：V71 一键导入 / 下载
 
-### [👉 点此直接下载 FlClash-V70.js](https://raw.githubusercontent.com/Wuzhenshi8874/flclash-v-series/main/FlClash-V70.js) · [国内镜像 jsDelivr](https://cdn.jsdelivr.net/gh/Wuzhenshi8874/flclash-v-series@main/FlClash-V70.js) · [查看源码](https://github.com/Wuzhenshi8874/flclash-v-series/blob/main/FlClash-V70.js)
+### [👉 点此直接下载 FlClash-V71.js](https://raw.githubusercontent.com/Wuzhenshi8874/flclash-v-series/main/FlClash-V71.js) · [国内镜像 jsDelivr](https://cdn.jsdelivr.net/gh/Wuzhenshi8874/flclash-v-series@main/FlClash-V71.js) · [查看源码](https://github.com/Wuzhenshi8874/flclash-v-series/blob/main/FlClash-V71.js)
 
 （主链为 GitHub Raw 直链，点击即可打开/下载；国内访问不稳定时用旁边的 jsDelivr 镜像；查看源码可打开仓库文件页）
 
 **URL 导入用直链**（点代码块右上角复制，直接粘贴到 FlClash URL 导入）：
 
 ```
-https://raw.githubusercontent.com/Wuzhenshi8874/flclash-v-series/main/FlClash-V70.js
+https://raw.githubusercontent.com/Wuzhenshi8874/flclash-v-series/main/FlClash-V71.js
 ```
 
 备用直链（jsDelivr）：
 
 ```
-https://cdn.jsdelivr.net/gh/Wuzhenshi8874/flclash-v-series@main/FlClash-V70.js
+https://cdn.jsdelivr.net/gh/Wuzhenshi8874/flclash-v-series@main/FlClash-V71.js
 ```
 
 ## ⚡ 三步上手
@@ -28,7 +28,7 @@ https://cdn.jsdelivr.net/gh/Wuzhenshi8874/flclash-v-series@main/FlClash-V70.js
 
 要求 FlClash ≥ 0.8.85。升级时用新版替换旧脚本，不要同时启用多个版本。
 
-## 🧠 智能调度（V70 机制说明）
+## 🧠 智能调度（V70 起机制说明，V71 沿用）
 
 - **是什么**：一个 `type: select` 手动 / 可调度组，排在 `⚡ 极速自动` 正下方，带专属粉色大脑图标。代理页顶部顺序为：
   `GLOBAL` → `🎯 节点选择` → `🚀 自动优选` → `⚡ 极速自动` → `🧠 智能调度` → `🛟 自动兜底` → `🛜 全部节点`
@@ -46,6 +46,7 @@ https://cdn.jsdelivr.net/gh/Wuzhenshi8874/flclash-v-series@main/FlClash-V70.js
 
 ## 📝 更新记录
 
+- **V71**（2026-12-29）：新增节点源预检与生成结果结构校验——重复节点、节点/策略组/规则集名称冲突及失效 dialer-proxy 在清理配置前拦截；生成后校验策略组引用、RULE-SET/DNS 规则集引用及 GLOBAL 单入口，并写入诊断日志。分流规则同 V70。
 - **V70**（2026-12-25）：`🧠 智能调度` 恢复为 `select` 手动 / 可调度组，首项默认 `⚡ 极速自动`，兼容外部调度程序。
 - **V69**（2026-12-25）：把 `🧠 智能调度` 移到 `⚡ 极速自动` 正下方。
 - **V68**（2026-12-25）：为 `🧠 智能调度` 恢复公开 CDN 的粉色大脑图标。
@@ -56,8 +57,8 @@ https://cdn.jsdelivr.net/gh/Wuzhenshi8874/flclash-v-series@main/FlClash-V70.js
 
 | 文件 | 说明 |
 |---|---|
-| `FlClash-V70.js` | **最新版**，普通用户只用这个 |
-| `FlClash-V69.js`、`FlClash-V61.js` ～ `FlClash-V65.js`、`versions/` | 旧版，仅供回退或对照 |
+| `FlClash-V71.js` | **最新版**，普通用户只用这个 |
+| `FlClash-V70.js`、`FlClash-V69.js`、`FlClash-V61.js` ～ `FlClash-V65.js`、`versions/` | 旧版，仅供回退或对照 |
 | `巨无霸17号.js` | 重型脚本，规则极多，老设备可能卡顿，不建议新手使用 |
 | `SHA256SUMS.txt` | 文件校验值 |
 
